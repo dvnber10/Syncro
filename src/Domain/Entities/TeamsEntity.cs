@@ -37,6 +37,7 @@ namespace Domain.Entities
         public void UpdateTime(TimeTask time)
         {
             Time = time;
+            UpdatedAt = DateTime.UtcNow;
         }
         public void UpdateUpdatedAt(DateTime updatedAt)
         {

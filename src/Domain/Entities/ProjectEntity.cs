@@ -16,6 +16,11 @@ namespace Domain.Entities
         public ProjectStatus Status { get; set; } = ProjectStatus.NotStarted;
         public ProjectTimes Time { get; set; } = ProjectTimes.OnTime;
 
+        public decimal EstimatedCost { get; set; } = 0;
+        public decimal ActualCost { get; set; } = 0;
+        public decimal SobreCost { get; set; } = 0;
+
+        // propiedad para la creacion o actualizacion de un proyecto
         public ProjectEntity(Guid id, string name, string description, DateTime createdAt, DateTime finishedAt, ProjectStatus status, ProjectTimes time)
         {
             Id = id;
@@ -29,6 +34,15 @@ namespace Domain.Entities
         public void UpdateStatus(ProjectStatus status)
         {
             Status = status;
+        }
+        public decimal CalculateCost(decimal estimatedCost, decimal actualCost)
+        {
+            SobreCost = actualCost - estimatedCost;
+            if (SobreCost <= 0)
+            {
+                SobreCost = 0;
+            }
+            return SobreCost;
         }
 
     }

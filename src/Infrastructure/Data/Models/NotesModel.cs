@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Data.Models
 {
-    public class Notes
+    public class NotesModel
     {
         [Key]
         public Guid Id { get; set; }

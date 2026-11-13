@@ -18,6 +18,8 @@ namespace Infrastructure.Data.Models
         public DateTime FinishedAt { get; set; } = DateTime.UtcNow;
         public ProjectStatus Status { get; set; } = ProjectStatus.NotStarted;
         public ProjectTimes Time { get; set; } = ProjectTimes.OnTime;
+        public decimal EstimatedCost { get; set; } = 0;
+        public decimal ActualCost { get; set; } = 0;
 
         // Navigation property for the related teams
         public ICollection<TeamsModel> Teams { get; set; } = new List<TeamsModel>();

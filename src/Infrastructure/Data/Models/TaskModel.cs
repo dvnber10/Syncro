@@ -22,6 +22,7 @@ namespace Infrastructure.Data.Models
         public DateTime UpdatedAt {get; set;} = DateTime.UtcNow;
         public StatusTask Status {get; set;} = StatusTask.Pending;
         public TimeTask Time {get; set;} = TimeTask.OnTime;
+        public bool IsHito {get; set;} = false;
 
         // Navigation property for the related project
         public ProjectModel Project { get; set; } = null!;

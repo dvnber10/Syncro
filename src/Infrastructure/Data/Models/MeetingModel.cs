@@ -16,6 +16,7 @@ namespace Infrastructure.Data.Models
         public DateTime Date { get; set; } = DateTime.UtcNow;
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+        public string URL { get; set; } = string.Empty;
         // Navigation property for the related users
         public ICollection<UserModel> Users { get; set; } = new List<UserModel>(); // lista de participantes
     }
